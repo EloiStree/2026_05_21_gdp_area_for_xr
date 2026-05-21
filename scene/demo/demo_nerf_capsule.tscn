@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://djr85bdsn7wr2"]
+
+[ext_resource type="PackedScene" uid="uid://8x7ltp1n8u2a" path="res://addons/2026_05_21_gdp_area_for_xr/3d/nerf_dart_low_poly.glb" id="1_wsvjh"]
+[ext_resource type="Script" uid="uid://dq4pdrmvogosc" path="res://addons/2026_05_21_gdp_area_for_xr/script/nerf_dart_tail_collision.gd" id="2_hme2p"]
+[ext_resource type="Script" uid="uid://b8l5i8hxxtnnw" path="res://addons/2026_05_21_gdp_area_for_xr/script/area_tool_touchable_area3d.gd" id="3_ob555"]
+[ext_resource type="Script" uid="uid://r10u4kxxoj5k" path="res://addons/2026_05_21_gdp_area_for_xr/script/area_collision_to_list.gd" id="4_lq4eu"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_noarx"]
+radius = 0.01
+height = 0.1
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lq4eu"]
+radius = 0.025390625
+height = 0.18359375
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ob555"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hme2p"]
+transparency = 1
+albedo_color = Color(0.39607844, 0.72156864, 0, 0.61960787)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hme2p"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ob555"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lq4eu"]
+size = Vector3(1, 0.02746582, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vl0nx"]
+size = Vector3(1, 0.0026303707, 1)
+
+[node name="Node3D" type="Node3D" unique_id=521999198]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2011641555]
+
+[node name="NerfRigidCapsule" type="RigidBody3D" parent="." unique_id=1542665471]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+
+[node name="Mesh" type="Node3D" parent="NerfRigidCapsule" unique_id=422908270]
+
+[node name="nerf_dart_low_poly" parent="NerfRigidCapsule/Mesh" unique_id=822237678 instance=ExtResource("1_wsvjh")]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NerfRigidCapsule" unique_id=1550206834]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3.929863e-09, 0.089904785)
+shape = SubResource("CapsuleShape3D_noarx")
+
+[node name="CollisionFrameBody" type="CollisionShape3D" parent="NerfRigidCapsule" unique_id=1902276509]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0.09)
+shape = SubResource("CapsuleShape3D_noarx")
+
+[node name="NerfDartTailCollision" type="Node" parent="NerfRigidCapsule/CollisionFrameBody" unique_id=1406169716 node_paths=PackedStringArray("dart_tip", "collision_shape", "mesh_capsule_debug")]
+script = ExtResource("2_hme2p")
+dart_tip = NodePath("../..")
+collision_shape = NodePath("..")
+mesh_capsule_debug = NodePath("../../NodeDebugTail")
+metadata/_custom_type_script = "uid://dq4pdrmvogosc"
+
+[node name="CollisionFrameArea" type="Area3D" parent="NerfRigidCapsule" unique_id=1735634893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.934025e-09)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NerfRigidCapsule/CollisionFrameArea" unique_id=1415603970]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -4.0552544e-09, 0.092773445)
+shape = SubResource("CapsuleShape3D_lq4eu")
+
+[node name="NerfDartTailCollision" type="Node" parent="NerfRigidCapsule/CollisionFrameArea" unique_id=1454060695 node_paths=PackedStringArray("dart_tip", "collision_shape", "mesh_capsule_debug")]
+script = ExtResource("2_hme2p")
+dart_tip = NodePath("../..")
+collision_shape = NodePath("../CollisionShape3D")
+mesh_capsule_debug = NodePath("../../NodeDebugTail")
+metadata/_custom_type_script = "uid://dq4pdrmvogosc"
+
+[node name="Camera3D" type="Camera3D" parent="NerfRigidCapsule" unique_id=504119056]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.67150617, -2.9352467e-08)
+
+[node name="NodeDebugTail" type="Node3D" parent="NerfRigidCapsule" unique_id=1731359690]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0, 0, 0.09704813)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NerfRigidCapsule/NodeDebugTail" unique_id=311279655]
+transform = Transform3D(1, 0, 0, 0, -2.1855694e-08, 1, 0, -0.5, -4.371139e-08, 0, 4.3521764e-09, 0)
+mesh = SubResource("CylinderMesh_ob555")
+surface_material_override/0 = SubResource("StandardMaterial3D_hme2p")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="NerfRigidCapsule/NodeDebugTail" unique_id=993156350]
+visible = false
+mesh = SubResource("BoxMesh_hme2p")
+
+[node name="Node3D" type="Node3D" parent="NerfRigidCapsule" unique_id=147239850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.18434107)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2129957709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4586916e-07, -236.3494, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=458114060]
+transform = Transform3D(1, 0, 0, 0, 0.04702878, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_ob555")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1786887427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0004272461, 0)
+shape = SubResource("BoxShape3D_lq4eu")
+
+[node name="AreaToolTouchableArea3D" type="Area3D" parent="." unique_id=895517314]
+transform = Transform3D(0.99600995, 0.089241974, 0, -0.089241974, 0.99600995, 0, 0, 0, 1, 0.03408456, -236.11491, 0)
+script = ExtResource("3_ob555")
+metadata/_custom_type_script = "uid://b8l5i8hxxtnnw"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AreaToolTouchableArea3D" unique_id=3231888]
+transform = Transform3D(1, 0, 0, 0, 0.03565116, 0, 0, 0, 1, 0, 0.007232666, 0)
+mesh = SubResource("BoxMesh_ob555")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaToolTouchableArea3D" unique_id=1123908012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8146973e-06, 0.022247314, 0)
+shape = SubResource("BoxShape3D_vl0nx")
+
+[node name="Code" type="Node" parent="AreaToolTouchableArea3D" unique_id=1718630577]
+
+[node name="AreaObserveEnterExitToNodesArray" type="Node" parent="AreaToolTouchableArea3D/Code" unique_id=1198525546 node_paths=PackedStringArray("observed_area")]
+script = ExtResource("4_lq4eu")
+observed_area = NodePath("../..")
+metadata/_custom_type_script = "uid://r10u4kxxoj5k"
+
+[connection signal="on_down" from="AreaToolTouchableArea3D/Code/AreaObserveEnterExitToNodesArray" to="AreaToolTouchableArea3D/Code/AreaObserveEnterExitToNodesArray" method="debug_pause_editor"]
+[connection signal="on_down" from="AreaToolTouchableArea3D/Code/AreaObserveEnterExitToNodesArray" to="AreaToolTouchableArea3D/Code/AreaObserveEnterExitToNodesArray" method="debug_print_error" binds= ["Test test"]]
+[connection signal="on_node_entering_valide" from="AreaToolTouchableArea3D/Code/AreaObserveEnterExitToNodesArray" to="AreaToolTouchableArea3D/Code/AreaObserveEnterExitToNodesArray" method="debug_pause_editor_with_warning" binds= ["fghfgdhgh"]]
