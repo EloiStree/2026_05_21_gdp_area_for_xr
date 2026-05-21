@@ -1,4 +1,4 @@
-class_name NerfDartTailCollision
+class_name AreaXrNerfDartTailCollision
 extends Node
 
 @export var dart_tip: Node3D

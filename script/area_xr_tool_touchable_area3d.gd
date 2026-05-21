@@ -1,4 +1,4 @@
-class_name AreaToolTouchableArea3D
+class_name AreaXrToolTouchableArea3D
 extends Area3D
 
 signal on_down()

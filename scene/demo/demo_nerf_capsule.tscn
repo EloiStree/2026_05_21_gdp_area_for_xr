@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://djr85bdsn7wr2"]
 
 [ext_resource type="PackedScene" uid="uid://8x7ltp1n8u2a" path="res://addons/2026_05_21_gdp_area_for_xr/3d/nerf_dart_low_poly.glb" id="1_wsvjh"]
-[ext_resource type="Script" uid="uid://dq4pdrmvogosc" path="res://addons/2026_05_21_gdp_area_for_xr/script/nerf_dart_tail_collision.gd" id="2_hme2p"]
-[ext_resource type="Script" uid="uid://b8l5i8hxxtnnw" path="res://addons/2026_05_21_gdp_area_for_xr/script/area_tool_touchable_area3d.gd" id="3_ob555"]
-[ext_resource type="Script" uid="uid://r10u4kxxoj5k" path="res://addons/2026_05_21_gdp_area_for_xr/script/area_collision_to_list.gd" id="4_lq4eu"]
+[ext_resource type="Script" uid="uid://dq4pdrmvogosc" path="res://addons/2026_05_21_gdp_area_for_xr/script/area_xr_nerf_dart_tail_collision.gd" id="2_hme2p"]
+[ext_resource type="Script" uid="uid://b8l5i8hxxtnnw" path="res://addons/2026_05_21_gdp_area_for_xr/script/area_xr_tool_touchable_area3d.gd" id="3_ob555"]
+[ext_resource type="Script" uid="uid://r10u4kxxoj5k" path="res://addons/2026_05_21_gdp_area_for_xr/script/area_xr_observe_enter_exit_to_nodes_array.gd" id="4_lq4eu"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_noarx"]
 radius = 0.01

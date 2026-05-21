@@ -1,5 +1,5 @@
 
-class_name AreaObserveEnterExitToNodesArray
+class_name AreaXrObserveEnterExitToNodesArray
 extends Node
 
 
@@ -9,12 +9,12 @@ signal on_down()
 signal on_up()
 signal on_node_entering_valide(node:Node)
 signal on_node_exiting_valide(node:Node)
-signal on_nodes_array_updated(nodes:Array[Node3D])
+signal on_nodes_array_updated(nodes:Array[Node])
 
 
 @export var observed_area:Area3D
 @export var has_nodes:bool=false
-@export var in_zone_nodes:Array[Node3D]
+@export var in_zone_nodes:Array[Node]
 
 @export var clean_for_null_interval_in_seconds:float=0.1
 

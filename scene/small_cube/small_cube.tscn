@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://beju8gaij7gpa"]
+
+[ext_resource type="Script" uid="uid://b5qirqlbvtbpc" path="res://addons/2026_05_21_gdp_area_for_xr/script/area_xr_code_holder.gd" id="1_qui8l"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_b5jgm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5k43b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sbr7h"]
+
+[node name="SmallCube" type="Node3D" unique_id=154619344]
+
+[node name="Size" type="Node3D" parent="." unique_id=3272596]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="Size" unique_id=632754742]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Size/RigidBody3D" unique_id=773305195]
+mesh = SubResource("BoxMesh_b5jgm")
+surface_material_override/0 = SubResource("StandardMaterial3D_5k43b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Size/RigidBody3D" unique_id=1033279095]
+shape = SubResource("BoxShape3D_sbr7h")
+
+[node name="AreaXrCodeHolder" type="Node" parent="Size/RigidBody3D" unique_id=1338675513]
+script = ExtResource("1_qui8l")

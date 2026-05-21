@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://bw37wy58hejd3"]
+
+[ext_resource type="Script" uid="uid://r10u4kxxoj5k" path="res://addons/2026_05_21_gdp_area_for_xr/script/area_xr_observe_enter_exit_to_nodes_array.gd" id="1_vlawg"]
+[ext_resource type="Script" uid="uid://mx80s2sjdwsw" path="res://addons/2026_05_21_gdp_area_for_xr/script/area_xr_group_of_nodes.gd" id="2_ngll8"]
+[ext_resource type="Script" uid="uid://coy271ajxdh3y" path="res://addons/2026_05_21_gdp_area_for_xr/script/filter/area_xr_nodes_affect_basic.gd" id="3_b5jgm"]
+[ext_resource type="Script" uid="uid://dygqma8exguh7" path="res://addons/2026_05_21_gdp_area_for_xr/script/filter/area_xr_filter_all_childrens.gd" id="3_sbr7h"]
+[ext_resource type="PackedScene" uid="uid://beju8gaij7gpa" path="res://addons/2026_05_21_gdp_area_for_xr/scene/small_cube/small_cube.tscn" id="4_5k43b"]
+[ext_resource type="Script" uid="uid://c2qlnotunwvuj" path="res://addons/2026_05_21_gdp_area_for_xr/script/filter/area_xr_filter_mesh_instance_3d.gd" id="4_nswmn"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_l8al0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vlawg"]
+transparency = 1
+albedo_color = Color(1, 0, 0, 0.21568628)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ngll8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5k43b"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sbr7h"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nswmn"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_5k43b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5k43b"]
+size = Vector3(20.156616, 11.381348, 20.10852)
+
+[node name="DemoSelection" type="Node3D" unique_id=525130428]
+
+[node name="Cursor" type="Node3D" parent="." unique_id=698802544]
+
+[node name="Code" type="Node" parent="Cursor" unique_id=2122681945]
+
+[node name="AreaObserveEnterExitToNodesArray" type="Node" parent="Cursor/Code" unique_id=777728598 node_paths=PackedStringArray("observed_area")]
+script = ExtResource("1_vlawg")
+observed_area = NodePath("../../Size/Area3D")
+metadata/_custom_type_script = "uid://r10u4kxxoj5k"
+
+[node name="AreaGroupOfNodes" type="Node" parent="Cursor/Code" unique_id=1016715082]
+script = ExtResource("2_ngll8")
+metadata/_custom_type_script = "uid://mx80s2sjdwsw"
+
+[node name="AreaXrFilterAllChildrens" type="Node" parent="Cursor/Code/AreaGroupOfNodes" unique_id=1830016476]
+script = ExtResource("3_sbr7h")
+metadata/_custom_type_script = "uid://dygqma8exguh7"
+
+[node name="AreaXrFilterMeshInstance3D" type="Node" parent="Cursor/Code/AreaGroupOfNodes/AreaXrFilterAllChildrens" unique_id=1538154451]
+script = ExtResource("4_nswmn")
+metadata/_custom_type_script = "uid://c2qlnotunwvuj"
+
+[node name="Result" type="Node" parent="Cursor/Code/AreaGroupOfNodes/AreaXrFilterAllChildrens/AreaXrFilterMeshInstance3D" unique_id=1241210841]
+script = ExtResource("2_ngll8")
+metadata/_custom_type_script = "uid://mx80s2sjdwsw"
+
+[node name="AreaNodesAffectBasic" type="Node" parent="Cursor/Code/AreaGroupOfNodes" unique_id=343834700 node_paths=PackedStringArray("to_affect")]
+script = ExtResource("3_b5jgm")
+to_affect = NodePath("..")
+
+[node name="Size" type="Node3D" parent="Cursor" unique_id=1844341970]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cursor/Size" unique_id=786379975]
+mesh = SubResource("SphereMesh_l8al0")
+surface_material_override/0 = SubResource("StandardMaterial3D_vlawg")
+
+[node name="Area3D" type="Area3D" parent="Cursor/Size" unique_id=488142289]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cursor/Size/Area3D" unique_id=1909568218]
+shape = SubResource("SphereShape3D_ngll8")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=15776018]
+transform = Transform3D(1, 0, 0, 0, 0.85194635, 0.52362907, 0, -0.52362907, 0.85194635, 0, 0.8811035, 1.6680908)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Camera3D" unique_id=782007316]
+
+[node name="SmallCube" parent="." unique_id=154619344 instance=ExtResource("4_5k43b")]
+
+[node name="MeshInstance3D" parent="SmallCube/Size/RigidBody3D" parent_id_path=PackedInt32Array(154619344, 632754742) index="0" unique_id=773305195]
+surface_material_override/0 = SubResource("StandardMaterial3D_5k43b")
+
+[node name="AreaXrCodeHolder" parent="SmallCube/Size/RigidBody3D" parent_id_path=PackedInt32Array(154619344, 632754742) index="2" unique_id=1338675513]
+code = "Hello"
+
+[node name="SmallCube2" parent="." unique_id=229920299 instance=ExtResource("4_5k43b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30914307, 0, 0)
+
+[node name="MeshInstance3D" parent="SmallCube2/Size/RigidBody3D" parent_id_path=PackedInt32Array(229920299, 632754742) index="0" unique_id=773305195]
+surface_material_override/0 = SubResource("StandardMaterial3D_sbr7h")
+
+[node name="AreaXrCodeHolder" parent="SmallCube2/Size/RigidBody3D" parent_id_path=PackedInt32Array(229920299, 632754742) index="2" unique_id=1338675513]
+code = "World"
+
+[node name="SmallCube6" parent="." unique_id=1331115818 instance=ExtResource("4_5k43b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8554077, 0, 0)
+
+[node name="MeshInstance3D" parent="SmallCube6/Size/RigidBody3D" parent_id_path=PackedInt32Array(1331115818, 632754742) index="0" unique_id=773305195]
+surface_material_override/0 = SubResource("StandardMaterial3D_nswmn")
+
+[node name="AreaXrCodeHolder" parent="SmallCube6/Size/RigidBody3D" parent_id_path=PackedInt32Array(1331115818, 632754742) index="2" unique_id=1338675513]
+code = "c"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=274247173]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1182688021]
+shape = SubResource("WorldBoundaryShape3D_5k43b")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=1063910194]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=554407111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024108887, -5.706299, -0.024353027)
+shape = SubResource("BoxShape3D_5k43b")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2086495722]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=654300514]
+anchors_preset = -1
+anchor_right = 0.127
+anchor_bottom = 1.0
+
+[node name="Button9" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=786271295]
+layout_mode = 2
+text = "Random
+Rotation"
+
+[node name="Button" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=464774719]
+layout_mode = 2
+text = "Red"
+
+[node name="Button2" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1401209220]
+layout_mode = 2
+text = "Green"
+
+[node name="Button7" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=681182540]
+layout_mode = 2
+text = "Random
+ Color
+"
+
+[node name="Button3" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=769732722]
+layout_mode = 2
+text = "Show"
+
+[node name="Button4" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=593436456]
+layout_mode = 2
+text = "Hide"
+
+[node name="Button8" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1252587680]
+layout_mode = 2
+text = "Queue
+Free"
+
+[node name="Button5" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=330686796]
+layout_mode = 2
+text = "Rotate"
+
+[node name="Button6" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=255592055]
+layout_mode = 2
+text = "Move"
+
+[node name="Button10" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1844942605]
+layout_mode = 2
+text = "Print
+Code"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer" unique_id=2142613406]
+anchors_preset = -1
+anchor_left = 0.127
+anchor_right = 0.28300002
+anchor_bottom = 1.0
+
+[node name="Button11" type="Button" parent="CanvasLayer/VBoxContainer2" unique_id=119447624]
+layout_mode = 2
+text = "Duplicate"
+
+[connection signal="on_nodes_array_updated" from="Cursor/Code/AreaObserveEnterExitToNodesArray" to="Cursor/Code/AreaGroupOfNodes" method="set_nodes"]
+[connection signal="on_group_updated" from="Cursor/Code/AreaGroupOfNodes" to="Cursor/Code/AreaGroupOfNodes/AreaXrFilterAllChildrens" method="push_in_nodes"]
+[connection signal="on_filtered_nodes" from="Cursor/Code/AreaGroupOfNodes/AreaXrFilterAllChildrens" to="Cursor/Code/AreaGroupOfNodes/AreaXrFilterAllChildrens/AreaXrFilterMeshInstance3D" method="push_in_nodes"]
+[connection signal="on_filtered_nodes" from="Cursor/Code/AreaGroupOfNodes/AreaXrFilterAllChildrens/AreaXrFilterMeshInstance3D" to="Cursor/Code/AreaGroupOfNodes/AreaXrFilterAllChildrens/AreaXrFilterMeshInstance3D/Result" method="set_nodes"]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/Button9" to="Cursor/Code/AreaGroupOfNodes/AreaNodesAffectBasic" method="group_set_random_rotation"]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/Button" to="Cursor/Code/AreaGroupOfNodes/AreaNodesAffectBasic" method="group_set_surface_red"]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/Button2" to="Cursor/Code/AreaGroupOfNodes/AreaNodesAffectBasic" method="group_set_surface_green"]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/Button7" to="Cursor/Code/AreaGroupOfNodes/AreaNodesAffectBasic" method="group_random_color"]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/Button3" to="Cursor/Code/AreaGroupOfNodes/AreaNodesAffectBasic" method="group_show"]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/Button4" to="Cursor/Code/AreaGroupOfNodes/AreaNodesAffectBasic" method="group_hide"]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/Button8" to="Cursor/Code/AreaGroupOfNodes/AreaNodesAffectBasic" method="group_queue_free"]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/Button5" to="Cursor/Code/AreaGroupOfNodes/AreaNodesAffectBasic" method="group_rotate_euler_xyz_local" binds= [Vector3(0, 90, 0)]]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/Button6" to="Cursor/Code/AreaGroupOfNodes/AreaNodesAffectBasic" method="group_move_global" binds= [Vector3(0.1, 0.1, 0.1)]]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/Button10" to="Cursor/Code/AreaGroupOfNodes/AreaNodesAffectBasic" method="print_code_in_childrens"]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer2/Button11" to="Cursor/Code/AreaGroupOfNodes/AreaNodesAffectBasic" method="group_duplicate_from_source"]
+
+[editable path="SmallCube"]
+[editable path="SmallCube2"]
+[editable path="SmallCube6"]
