@@ -6,6 +6,10 @@
 [ext_resource type="Script" uid="uid://dygqma8exguh7" path="res://addons/2026_05_21_gdp_area_for_xr/script/filter/area_xr_filter_all_childrens.gd" id="3_sbr7h"]
 [ext_resource type="PackedScene" uid="uid://beju8gaij7gpa" path="res://addons/2026_05_21_gdp_area_for_xr/scene/small_cube/small_cube.tscn" id="4_5k43b"]
 [ext_resource type="Script" uid="uid://c2qlnotunwvuj" path="res://addons/2026_05_21_gdp_area_for_xr/script/filter/area_xr_filter_mesh_instance_3d.gd" id="4_nswmn"]
+[ext_resource type="Script" uid="uid://l5ul3r1yvba3" path="res://addons/2026_05_21_gdp_area_for_xr/script/filter/area_xr_filter_scripts_white_list.gd" id="6_eo52o"]
+[ext_resource type="Script" uid="uid://b06npmsbf82g1" path="res://addons/2026_05_21_gdp_area_for_xr/script/filter/area_xr_filter_group_white_list.gd" id="7_2hchq"]
+[ext_resource type="Script" uid="uid://cmbrkjfk0avok" path="res://addons/2026_05_21_gdp_area_for_xr/script/filter/area_xr_filter_layer_mask_white_list.gd" id="8_y1tqx"]
+[ext_resource type="Script" uid="uid://c4n0c7cdhqhn0" path="res://addons/2026_05_21_gdp_area_for_xr/script/filter/area_xr_filter_remove_double.gd" id="9_r76il"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_l8al0"]
 
@@ -41,21 +45,39 @@ metadata/_custom_type_script = "uid://r10u4kxxoj5k"
 script = ExtResource("2_ngll8")
 metadata/_custom_type_script = "uid://mx80s2sjdwsw"
 
-[node name="AreaXrFilterAllChildrens" type="Node" parent="Cursor/Code/AreaGroupOfNodes" unique_id=1830016476]
-script = ExtResource("3_sbr7h")
-metadata/_custom_type_script = "uid://dygqma8exguh7"
-
-[node name="AreaXrFilterMeshInstance3D" type="Node" parent="Cursor/Code/AreaGroupOfNodes/AreaXrFilterAllChildrens" unique_id=1538154451]
-script = ExtResource("4_nswmn")
-metadata/_custom_type_script = "uid://c2qlnotunwvuj"
-
-[node name="Result" type="Node" parent="Cursor/Code/AreaGroupOfNodes/AreaXrFilterAllChildrens/AreaXrFilterMeshInstance3D" unique_id=1241210841]
-script = ExtResource("2_ngll8")
-metadata/_custom_type_script = "uid://mx80s2sjdwsw"
-
 [node name="AreaNodesAffectBasic" type="Node" parent="Cursor/Code/AreaGroupOfNodes" unique_id=343834700 node_paths=PackedStringArray("to_affect")]
 script = ExtResource("3_b5jgm")
 to_affect = NodePath("..")
+
+[node name="DemoFilters" type="Node" parent="Cursor/Code" unique_id=85819905]
+
+[node name="AreaXrFilterAllChildrens" type="Node" parent="Cursor/Code/DemoFilters" unique_id=1830016476]
+script = ExtResource("3_sbr7h")
+metadata/_custom_type_script = "uid://dygqma8exguh7"
+
+[node name="AreaXrFilterMeshInstance3D" type="Node" parent="Cursor/Code/DemoFilters/AreaXrFilterAllChildrens" unique_id=1538154451]
+script = ExtResource("4_nswmn")
+metadata/_custom_type_script = "uid://c2qlnotunwvuj"
+
+[node name="Result" type="Node" parent="Cursor/Code/DemoFilters/AreaXrFilterAllChildrens/AreaXrFilterMeshInstance3D" unique_id=1241210841]
+script = ExtResource("2_ngll8")
+metadata/_custom_type_script = "uid://mx80s2sjdwsw"
+
+[node name="AreaXrFilterScriptsWhiteList" type="Node" parent="Cursor/Code/DemoFilters/AreaXrFilterAllChildrens" unique_id=570482172]
+script = ExtResource("6_eo52o")
+metadata/_custom_type_script = "uid://l5ul3r1yvba3"
+
+[node name="AreaXrFilterGroupWhiteList" type="Node" parent="Cursor/Code/DemoFilters/AreaXrFilterAllChildrens" unique_id=1129432294]
+script = ExtResource("7_2hchq")
+metadata/_custom_type_script = "uid://b06npmsbf82g1"
+
+[node name="AreaXrFilterLayerMaskWhiteList" type="Node" parent="Cursor/Code/DemoFilters/AreaXrFilterAllChildrens" unique_id=742372316]
+script = ExtResource("8_y1tqx")
+metadata/_custom_type_script = "uid://cmbrkjfk0avok"
+
+[node name="AreaXrFilterRemoveDouble" type="Node" parent="Cursor/Code/DemoFilters/AreaXrFilterAllChildrens" unique_id=1312940235]
+script = ExtResource("9_r76il")
+metadata/_custom_type_script = "uid://c4n0c7cdhqhn0"
 
 [node name="Size" type="Node3D" parent="Cursor" unique_id=1844341970]
 
@@ -173,9 +195,9 @@ layout_mode = 2
 text = "Duplicate"
 
 [connection signal="on_nodes_array_updated" from="Cursor/Code/AreaObserveEnterExitToNodesArray" to="Cursor/Code/AreaGroupOfNodes" method="set_nodes"]
-[connection signal="on_group_updated" from="Cursor/Code/AreaGroupOfNodes" to="Cursor/Code/AreaGroupOfNodes/AreaXrFilterAllChildrens" method="push_in_nodes"]
-[connection signal="on_filtered_nodes" from="Cursor/Code/AreaGroupOfNodes/AreaXrFilterAllChildrens" to="Cursor/Code/AreaGroupOfNodes/AreaXrFilterAllChildrens/AreaXrFilterMeshInstance3D" method="push_in_nodes"]
-[connection signal="on_filtered_nodes" from="Cursor/Code/AreaGroupOfNodes/AreaXrFilterAllChildrens/AreaXrFilterMeshInstance3D" to="Cursor/Code/AreaGroupOfNodes/AreaXrFilterAllChildrens/AreaXrFilterMeshInstance3D/Result" method="set_nodes"]
+[connection signal="on_group_updated" from="Cursor/Code/AreaGroupOfNodes" to="Cursor/Code/DemoFilters/AreaXrFilterAllChildrens" method="push_in_nodes"]
+[connection signal="on_filtered_nodes" from="Cursor/Code/DemoFilters/AreaXrFilterAllChildrens" to="Cursor/Code/DemoFilters/AreaXrFilterAllChildrens/AreaXrFilterMeshInstance3D" method="push_in_nodes"]
+[connection signal="on_filtered_nodes" from="Cursor/Code/DemoFilters/AreaXrFilterAllChildrens/AreaXrFilterMeshInstance3D" to="Cursor/Code/DemoFilters/AreaXrFilterAllChildrens/AreaXrFilterMeshInstance3D/Result" method="set_nodes"]
 [connection signal="button_down" from="CanvasLayer/VBoxContainer/Button9" to="Cursor/Code/AreaGroupOfNodes/AreaNodesAffectBasic" method="group_set_random_rotation"]
 [connection signal="button_down" from="CanvasLayer/VBoxContainer/Button" to="Cursor/Code/AreaGroupOfNodes/AreaNodesAffectBasic" method="group_set_surface_red"]
 [connection signal="button_down" from="CanvasLayer/VBoxContainer/Button2" to="Cursor/Code/AreaGroupOfNodes/AreaNodesAffectBasic" method="group_set_surface_green"]

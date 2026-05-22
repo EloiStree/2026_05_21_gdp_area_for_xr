@@ -40,10 +40,10 @@ func _set_as_active(value_on:bool):
 			on_up.emit()
 		#print('Changed')
 		on_active_state_changed.emit(value_on)
+
 @export var listen_at_area_collision:bool=true
 @export var listen_at_body_collision:bool=true
 func _ready():
-	
 	if listen_at_area_collision:
 		observed_area.area_entered.connect(_on_area_entered)
 		observed_area.area_exited.connect(_on_area_exited)
